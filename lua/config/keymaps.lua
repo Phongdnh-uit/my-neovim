@@ -56,15 +56,9 @@ vim.keymap.set("n", "<leader>dd", ":DBUIToggle<CR>", { noremap = true, silent = 
 -- Select all
 vim.keymap.set("n", "<C-a>", "gg<S-v>G", { noremap = true, silent = true, desc = "Select all" })
 
--- 6.4 Lazygit (via Snacks terminal)
+-- 6.4 Lazygit (via Snacks)
 vim.keymap.set("n", "<leader>lg", function()
-	Snacks.terminal("lazygit", {
-		cwd = vim.fn.getcwd(),
-		win = {
-			border = "rounded",
-			style = "float",
-		},
-	})
+	Snacks.lazygit()
 end, { desc = "Open Lazygit" })
 
 -- Helper lấy đường dẫn (tương đối hoặc tuyệt đối) kèm số dòng hoặc khoảng dòng nếu đang ở Visual mode

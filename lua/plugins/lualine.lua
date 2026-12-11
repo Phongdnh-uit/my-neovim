@@ -1,6 +1,6 @@
 return {
 	"nvim-lualine/lualine.nvim",
-	dependencies = { "echasnovski/mini.icons" },
+	dependencies = { "nvim-mini/mini.icons" },
 	config = function()
 		require("lualine").setup({
 			options = {
@@ -28,6 +28,17 @@ return {
 					},
 					{
 						"diff",
+						source = function()
+							local summary = vim.b.minidiff_summary
+							if not summary then
+								return nil
+							end
+							return {
+								added = summary.add,
+								modified = summary.change,
+								removed = summary.delete,
+							}
+						end,
 						icon = { "", color = { fg = "#F5004F" } },
 						colored = true,
 					},
@@ -57,19 +68,6 @@ return {
 						end,
 						color = { fg = "#ff007c", gui = "bold" },
 					},
-					function()
-						local ok, pomo = pcall(require, "pomo")
-						if not ok then
-							return ""
-						end
-
-						local timer = pomo.get_first_to_finish()
-						if timer == nil then
-							return ""
-						end
-
-						return "⏳ " .. tostring(timer)
-					end,
 					"encoding",
 					"fileformat",
 					"filetype",

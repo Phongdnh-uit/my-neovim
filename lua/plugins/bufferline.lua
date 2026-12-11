@@ -5,18 +5,7 @@ return {
 	config = function()
 		require("bufferline").setup({
 			options = {
-				offsets = {
-					{
-						separator_style = "thick",
-						filetype = "neo-tree",
-						text = function()
-							return " " .. vim.fn.getcwd()
-						end,
-						text_align = "center",
-						separator = true,
-						highlight = "Directory",
-					},
-				},
+				offsets = {},
 				color_icons = true,
 				hover = {
 					enabled = true,

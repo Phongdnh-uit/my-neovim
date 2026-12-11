@@ -9,7 +9,7 @@ return {
 		opts = {
 			indent = { enabled = true },
 			input = { enabled = true },
-			notifier = { enabled = false },
+			notifier = { enabled = true },
 			picker = { enabled = true },
 			scope = { enabled = true },
 			scroll = { enabled = false },
@@ -60,6 +60,29 @@ return {
 					Snacks.picker.git_status()
 				end,
 				desc = "Git Status",
+			},
+			-- Terminal (thay FTerm.nvim)
+			{
+				"<leader>tt",
+				function()
+					Snacks.terminal.toggle()
+				end,
+				mode = { "n", "t" },
+				desc = "[T]oggle [T]erminal",
+			},
+			{
+				"<leader>lzg",
+				function()
+					Snacks.lazygit()
+				end,
+				desc = "LazyGit",
+			},
+			{
+				"<leader>lzd",
+				function()
+					Snacks.terminal("lazydocker", { cmd = "lazydocker" })
+				end,
+				desc = "LazyDocker",
 			},
 		},
 	},

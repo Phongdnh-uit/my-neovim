@@ -22,7 +22,7 @@ vim.opt.showmode = false
 vim.opt.termguicolors = true
 vim.opt.iskeyword:append("-")
 vim.opt.cmdheight = 0
-vim.opt.wrap = false
+vim.opt.wrap = true
 vim.opt.pumheight = 10
 vim.opt.pumblend = 10
 vim.opt.showmatch = true

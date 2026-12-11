@@ -1,19 +1,10 @@
 return {
 	{
-		"williamboman/mason.nvim",
-		config = function()
-			require("mason").setup()
-		end,
-	},
-	{
-		"williamboman/mason-lspconfig.nvim",
-		config = function()
-			local mason_lspconfig = require("mason-lspconfig")
-
-			mason_lspconfig.setup({
-				automatic_installation = true,
-			})
-		end,
+		-- Chỉ dùng để cài binary qua `:Mason`. Không dùng mason-lspconfig:
+		-- server được bật thủ công bằng vim.lsp.enable() bên dưới.
+		"mason-org/mason.nvim",
+		cmd = "Mason",
+		opts = {},
 	},
 	{
 		"neovim/nvim-lspconfig",
