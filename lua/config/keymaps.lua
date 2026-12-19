@@ -95,8 +95,14 @@ vim.keymap.set({ "n", "v" }, "<leader>yp", function()
 	vim.notify("Copied: " .. result, vim.log.levels.INFO)
 end, { desc = "Copy absolute path with line(s)" })
 
--- <leader>cc: Copy visual selection as Markdown code block with file & line metadata
-vim.keymap.set("v", "<leader>cc", function()
+-- <leader>ya: Yank entire file content to system clipboard (without moving cursor)
+vim.keymap.set("n", "<leader>ya", function()
+	vim.cmd("silent %y+")
+	vim.notify("Yanked entire file", vim.log.levels.INFO)
+end, { desc = "Yank entire file" })
+
+-- <leader>yc: Copy visual selection as Markdown code block with file & line metadata
+vim.keymap.set("v", "<leader>yc", function()
 	local esc = vim.api.nvim_replace_termcodes("<Esc>", true, false, true)
 	vim.api.nvim_feedkeys(esc, "x", false)
 

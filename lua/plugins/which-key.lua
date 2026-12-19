@@ -1,6 +1,11 @@
 return {
 	"folke/which-key.nvim",
 	event = "VeryLazy",
+	opts = {
+		spec = {
+			{ "<leader>y", group = "Yank / Copy", mode = { "n", "v" } },
+		},
+	},
 	keys = {
 		{
 			"<leader>?",
